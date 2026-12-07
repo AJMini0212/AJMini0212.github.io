@@ -4,6 +4,7 @@ import { profile } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ajmini0212.github.io"),
   title: {
     default: "안정민 · 포트폴리오",
     template: "%s · 안정민",
