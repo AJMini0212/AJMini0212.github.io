@@ -21,12 +21,12 @@ export default function HomePage() {
 
       <div className="wrap home-body">
         <section className="home-section" id="intro">
-          <h2>자세를 읽는 화면과, 실패해도 남는 추천을 만들었습니다.</h2>
+          <h2>자세 화면과, 실패 뒤에도 남는 추천을 만들었습니다.</h2>
           <p>
-            캡스톤 목지키미에서는 거북목 판정, 얼굴 필터, 스냅샷을 맡았습니다. 날씨 스타일에서는 Flutter 앱과 FastAPI 추천 서버를 한 세트로 구성했습니다.
+            캡스톤 목지키미에서는 거북목 판정, 얼굴 필터, 스냅샷을 맡았습니다. Weather Style에서는 Flutter 앱과 FastAPI 추천 서버를 구성했습니다.
           </p>
           <p>
-            자주 바뀌는 값은 화면에 두고, 같이 봐야 하는 상태만 저장합니다. 신구대학교 소프트웨어 전공이고, 목지키미는 팀 힘들조에서 만들었습니다.
+            영상은 화면에 두고, 공유할 상태만 저장합니다. 신구대학교 소프트웨어 전공이고, 목지키미는 팀 힘들조에서 만들었습니다.
           </p>
           <p>
             <Link className="text-link" href="/about">더 알아보기</Link>

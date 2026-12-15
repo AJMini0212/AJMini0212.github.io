@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CaseShots } from "@/components/CaseShots";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { ProjectLead } from "@/components/ProjectLead";
 import { projects } from "@/lib/content";
 
-export const metadata: Metadata = { title: "날씨 스타일" };
+export const metadata: Metadata = { title: "Weather Style" };
 
 const weather = projects.find((item) => item.slug === "weather-style")!;
 
@@ -55,6 +56,7 @@ export default function WeatherStylePage() {
           <div>
             <h3>개요</h3>
             <p>현재 위치의 날씨를 읽고, 사용자 옷장과 외부 상품으로 오늘 입을 옷을 제안합니다. 앱은 Flutter이고 서버는 FastAPI입니다. 탭은 홈, 날씨, 검색, 장바구니, 마이페이지입니다.</p>
+            <CaseShots layout="phone" shots={[{ src: "/weather-home.png", alt: "Weather Style 홈. 날씨 카드, 추천 옷을 입은 착장 미리보기, 상품 카드, 다섯 탭이 보인다.", caption: "이 PC에서 연 홈. 날씨, 추천 코디, 상품이 한 화면에 있고 아래 다섯 탭으로 이동한다." }]} />
           </div>
         </article>
         <article className="step">
@@ -124,6 +126,13 @@ export default function WeatherStylePage() {
                 </tbody>
               </table>
             </div>
+            <CaseShots
+              layout="pair"
+              shots={[
+                { src: "/weather-preview.png", alt: "AI 착장 미리보기. 핑크 니트와 베이지 코트, 청바지를 입은 사람.", caption: "착장 미리보기. 추천 옷을 입은 모습이고, 상품 사진을 몸에 붙인 피팅은 아니다." },
+                { src: "/weather-products.png", alt: "추천 상품. 스웨터, 청바지, 코트 카드. 가격은 보이지 않는다.", caption: "이미지 검색 상품. 가격과 구매 링크가 없어 장바구니가 결제로 이어지지 않는다." },
+              ]}
+            />
           </div>
         </article>
         <article className="step">
@@ -160,7 +169,7 @@ export default function WeatherStylePage() {
           <em>09</em>
           <div>
             <h3>확인과 배포</h3>
-            <p>상품 어댑터는 가격이 0이면 purchasable이 false인지 작은 스크립트로 확인합니다. 앱 전체의 자동 테스트 스위트는 없습니다. 실행은 이 PC의 uvicorn입니다. 웹으로 보여줄 때는 FastAPI가 Flutter 웹 빌드를 정적 파일로 붙이며, 그 마운트는 API 라우트보다 뒤에 있어야 합니다. 예전 Cloud Run 배포 문서는 현재 실행 경로가 아닙니다.</p>
+            <p>상품 어댑터는 가격이 0이면 purchasable이 false인지 스크립트로 확인합니다. 앱 전체의 자동 테스트 스위트는 없습니다. 실행은 이 PC의 uvicorn입니다. 웹으로 보여줄 때는 FastAPI가 Flutter 웹 빌드를 정적 파일로 붙이며, 그 마운트는 API 라우트보다 뒤에 있어야 합니다. 예전 Cloud Run 배포 문서는 현재 실행 경로가 아닙니다.</p>
           </div>
         </article>
         <article className="step">

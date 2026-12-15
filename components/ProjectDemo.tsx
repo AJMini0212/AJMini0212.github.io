@@ -18,8 +18,8 @@ const shots: Record<string, { src: string; alt: string; caption: string }[]> = {
   "weather-style": [
     {
       src: "/weather-home.png",
-      alt: "날씨 스타일 홈. 오늘 날씨 카드, 추천 코디, 다섯 탭이 보인다.",
-      caption: "이 PC에서 연 홈",
+      alt: "Weather Style 홈. 오늘 날씨 카드, 추천 옷을 입은 착장 미리보기, 다섯 탭이 보인다.",
+      caption: "이 PC에서 연 홈. 착장 미리보기는 추천 옷을 입은 모습",
     },
   ],
 };
@@ -43,7 +43,7 @@ export function ProjectDemo({ project, variant = "detail" }: { project: Project;
           <p className="demo-note">
             {project.slug === "mokjikimi"
               ? "위는 배포 사이트를 연 화면입니다. 아래는 같은 배치를 줄인 그림이고, 40:00은 확인에 쓴 집중 시간입니다."
-              : "위는 이 PC의 서버에서 연 홈입니다. 아래는 같은 화면을 줄인 그림입니다."}
+              : "위는 이 PC의 서버에서 연 홈입니다. AI 착장 미리보기는 추천 옷을 입은 모습으로 넣었습니다. 아래는 같은 화면을 줄인 그림입니다."}
           </p>
         ) : null}
       </div>

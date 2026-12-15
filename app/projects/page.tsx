@@ -11,7 +11,7 @@ export default function ProjectsPage() {
       <p className="kicker">프로젝트</p>
       <h1>맡은 일과 결과를 프로젝트마다 나눕니다.</h1>
       <p className="lede">
-        목지키미는 브라우저 사이의 영상과 상태이고, 날씨 스타일은 추천 API와 끊긴 외부 서비스입니다. 자세한 구조는 각 개발 내용에 있습니다.
+        목지키미는 브라우저 사이의 영상과 상태이고, Weather Style은 추천 API와 끊긴 외부 서비스입니다. 구조는 각 개발 내용에 있습니다.
       </p>
       <section className="section project-list">
         {projects.map((item) => (

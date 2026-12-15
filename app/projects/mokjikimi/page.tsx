@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CaseShots } from "@/components/CaseShots";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { ProjectLead } from "@/components/ProjectLead";
 import { profile, project } from "@/lib/content";
@@ -52,13 +53,14 @@ export default function MokjikimiPage() {
           <div>
             <h3>개요</h3>
             <p>스터디룸에 모인 사람들이 같은 뽀모도로를 쓰고, 거북목이 되면 얼굴 위 필터로 알립니다. 캠 영상은 서버에 저장하지 않고 참가자 브라우저 사이에 직접 전달합니다.</p>
+            <CaseShots shots={[{ src: "/mokjikimi-lobby.png", alt: "목지키미 로비. 방 만들기, 닉네임, 집중과 휴식 분 입력이 보인다.", caption: "배포된 로비. 집중과 휴식은 1분에서 180분까지 받는다." }]} />
           </div>
         </article>
         <article className="step">
           <em>02</em>
           <div>
             <h3>맡은 일</h3>
-            <p>본인은 MediaPipe로 자세를 판정하고, Canvas 필터를 그리며, 거북목이 된 순간의 작은 JPEG를 방에 남겼습니다. 스터디룸 화면과 공동 타이머, 대시보드는 박진규가, Firebase 인증과 방 생성, 실시간 동기화는 김재호가 맡았습니다. 아래 구조 설명에는 팀 전체 시스템이 포함되고, 구현의 중심은 본인 범위입니다.</p>
+            <p>본인은 MediaPipe로 자세를 판정하고, Canvas 필터를 그리며, 거북목일 때의 JPEG를 방에 남겼습니다. 스터디룸 화면과 공동 타이머, 대시보드는 박진규가, Firebase 인증과 방 생성, 실시간 동기화는 김재호가 맡았습니다. 아래 구조에는 팀 시스템이 포함되고, 구현은 본인 범위입니다.</p>
           </div>
         </article>
         <article className="step">
@@ -79,14 +81,16 @@ export default function MokjikimiPage() {
                 <p>Next.js Route Handler. TURN 발급, 방 삭제, 하루 한 번 청소.</p>
               </article>
             </div>
-            <p style={{ marginTop: 12 }}>필터는 영상에 굽지 않습니다. 보낸 사람은 코와 귀 좌표만 보내고, 보는 사람이 같은 함수로 캔버스에 그립니다.</p>
+            <p style={{ marginTop: 12 }}>필터는 영상 위에 따로 그립니다. 보낸 사람은 코와 귀 좌표만 보내고, 보는 사람이 같은 함수로 캔버스에 그립니다.</p>
+            <CaseShots shots={[{ src: "/mokjikimi-filters.png", alt: "얼굴 필터 목록. 거북이 가면이 선택되어 있고, 거북목일 때와 항상 쓰기 중 하나를 고른다.", caption: "고른 필터는 카메라 영상 위에 따로 그린다. 다른 참가자에게는 필터 종류와 얼굴 좌표가 간다." }]} />
           </div>
         </article>
         <article className="step">
           <em>04</em>
           <div>
             <h3>데이터</h3>
-            <p>관계형 테이블이 아니라 Firestore 문서입니다. 보안 규칙이 누가 무엇을 쓸 수 있는지를 정합니다.</p>
+            <p>관계형 테이블이 아니라 Firestore 문서입니다. 보안 규칙이 누가 무엇을 쓸 수 있는지를 정합니다. 하루 합계는 사용자별 daily 문서에 모이고, 자세 기록 화면에서 읽습니다.</p>
+            <CaseShots shots={[{ src: "/mokjikimi-dashboard.png", alt: "자세 기록 화면. 오늘 점수, 거북목 0회, 집중 0분, 최근 7일 빈 기록이 보인다.", caption: "자세 기록. 이 화면은 카메라를 켜기 전인 익명 계정이고, 점수는 기록이 쌓인 뒤에 채워진다." }]} />
             <div className="table-wrap" style={{ marginTop: 12 }}>
               <table>
                 <thead>
@@ -115,7 +119,7 @@ export default function MokjikimiPage() {
                   <tr><th>경로</th><th>하는 일</th><th>거절 조건</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>POST /api/turn</td><td>짧은 TURN 계정을 발급합니다.</td><td>서버 키가 없으면 STUN만 반환합니다.</td></tr>
+                  <tr><td>POST /api/turn</td><td>TURN 계정을 발급합니다.</td><td>서버 키가 없으면 STUN만 반환합니다.</td></tr>
                   <tr><td>POST /api/rooms/[code]/leave</td><td>본인을 내보내고, 다른 접속자가 없으면 방을 지웁니다.</td><td>방 나가기 버튼 외의 종료에서는 호출하지 않습니다.</td></tr>
                   <tr><td>GET /api/cron/cleanup-rooms</td><td>30분 이상 비활성인 방을 지웁니다.</td><td>CRON_SECRET이 아니면 401입니다.</td></tr>
                 </tbody>
@@ -158,6 +162,7 @@ export default function MokjikimiPage() {
           <div>
             <h3>확인과 배포</h3>
             <p>자동 테스트 프레임워크는 아직 없습니다. 확인한 동작은 집중·휴식 분 입력이 1분에서 180분 밖이면 거절되고, 40분과 8분으로 만든 방에 그 시간이 표시되는 것입니다. 운영 배포는 GitHub main을 Vercel이 HTTPS로 서비스합니다. 자체 nginx나 인증서 설정은 없습니다.</p>
+            <CaseShots shots={[{ src: "/mokjikimi-timer.png", alt: "공동 뽀모도로. 집중 40분, 휴식 8분, 타이머 40:00과 채팅 입력.", caption: "40분·8분으로 만든 방. 시작 전 타이머가 그 집중 시간을 표시한다." }]} />
           </div>
         </article>
         <article className="step">

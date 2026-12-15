@@ -10,7 +10,7 @@ export default function EngineeringPage() {
       <p className="kicker">기술 판단</p>
       <h1>고른 이유만 따로 모았습니다.</h1>
       <p className="lede">
-        프로젝트 페이지가 전체 이야기라면, 여기는 그 안에서 반복해서 설명하게 되는 설계 선택입니다.
+        프로젝트 페이지에 나온 설계 선택입니다.
       </p>
       <section className="section">
         <div className="cards">

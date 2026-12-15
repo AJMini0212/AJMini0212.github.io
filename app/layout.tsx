@@ -9,10 +9,10 @@ export const metadata: Metadata = {
     default: "안정민 · 포트폴리오",
     template: "%s · 안정민",
   },
-  description: "신구대학교 소프트웨어 안정민의 포트폴리오. 목지키미의 자세 인식과 날씨 스타일의 추천 API를 설명합니다.",
+  description: "신구대학교 소프트웨어 안정민의 포트폴리오. 목지키미의 자세 인식과 Weather Style의 추천 API를 설명합니다.",
   openGraph: {
     title: "안정민 · 포트폴리오",
-    description: "신구대학교 소프트웨어 안정민의 포트폴리오. 목지키미의 자세 인식과 날씨 스타일의 추천 API를 설명합니다.",
+    description: "신구대학교 소프트웨어 안정민의 포트폴리오. 목지키미의 자세 인식과 Weather Style의 추천 API를 설명합니다.",
     locale: "ko_KR",
     type: "website",
   },

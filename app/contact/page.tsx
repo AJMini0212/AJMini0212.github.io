@@ -29,7 +29,7 @@ export default function ContactPage() {
           <p style={{ marginTop: 10 }}>자세 인식은 hooks/usePostureDetection.ts, 필터는 lib/filters.ts입니다.</p>
         </article>
         <article className="card">
-          <p className="meta">날씨 스타일</p>
+          <p className="meta">Weather Style</p>
           <h3>저장소</h3>
           <p className="card-links">
             <a href={projects[1].repo}>GitHub</a>
